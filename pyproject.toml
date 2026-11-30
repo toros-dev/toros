@@ -41,7 +41,7 @@ classifiers = [
 dependencies = [
     "edgar-sec>=2.0.1",
     # 14.0.1 is the first release without CVE-2023-47248 (code execution on reading a crafted Parquet/IPC file).
-    "pyarrow>=14.0.1",
+    "pyarrow>=26.0.1",
     "xarray",
     "numpy",
     "pandas",
