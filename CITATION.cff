@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use toros in your research, please cite it as below."
+type: software
+title: toros
+abstract: >-
+  toros is a typed representation layer for XBRL financial data in Python.
+  It turns the facts a company reported to the SEC into a single object
+  indexed by concept, period and vintage, in which every cell records its
+  value, units, as-filed tag, accession and filing date. A versioned concept
+  map resolves deprecated, split and merged taxonomy tags into continuous
+  line items while preserving the lineage of each number, and the vintage
+  axis keeps every restatement, so statements and series can be queried as
+  they stood on any date.
+authors:
+  - family-names: Sunder
+    given-names: Nikhil
+    email: nsunder724@gmail.com
+    orcid: "https://orcid.org/0009-0007-3323-1760"
+  - family-names: Bernardin
+    given-names: John
+    email: jbbernardin725@gmail.com
+    orcid: "https://orcid.org/0009-0009-8157-2337"
+  - family-names: Tucker
+    given-names: Charlie
+    email: charlietucker1919@gmail.com
+    orcid: "https://orcid.org/0009-0003-7328-7460"
+  - family-names: Schultz
+    given-names: Jake
+license: MIT
+repository-code: "https://github.com/toros-dev/toros"
+url: "https://toros-dev.github.io/toros/"
+keywords:
+  - XBRL
+  - SEC EDGAR
+  - financial statements
+  - financial data
+  - point-in-time data
+  - data vintages
+  - restatements
+  - us-gaap taxonomy
+  - tag deprecation
+  - time series
+  - econometrics
+  - Python

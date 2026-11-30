@@ -1,77 +1,198 @@
 [build-system]
-requires = ["hatchling>=1.27.0"]
+requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
 name = "toros"
-version = "0.0.1"
-description = "undeclared"
+dynamic = ["version"]
+description = "Point-in-time financial statements: XBRL facts on a concept x period x vintage cube, with the tag lineage that produced each number."
 readme = "README.md"
-requires-python = ">=3.10"
-license = "MIT"
-license-files = ["LICENSE"]
+license = { text = "MIT" }
 authors = [
     { name = "Nikhil Sunder", email = "nsunder724@gmail.com" },
-    { name = "Jake Schultz", email = "jakeschultz28@gmail.com" },
-    { name = "John Bernardin", email = "john.bernardin@example.com" },
-    { name = "Charlie Tucker", email = "charlietucker1919@gmail.com" },
+    { name = "John Bernardin", email = "jbbernardin725@gmail.com" },
+    { name = "Charlie Tucker" },
+    { name = "Jake Schultz" },
 ]
+maintainers = [
+    { name = "Nikhil Sunder", email = "nsunder724@gmail.com" },
+]
+requires-python = ">=3.12,<4.0"
 keywords = [
-    "finance", "data analysis", "data engineering", "machine learning", "tensor",
-    "deep learning", "data representation", "financial data", "analytics", "data science", 
-    "financial modeling", "edgar", "sec", "xbrl", 
+    "XBRL", "SEC", "EDGAR", "financial statements", "financial data", "point-in-time",
+    "vintages", "restatements", "us-gaap", "taxonomy", "time series", "econometrics",
 ]
 classifiers = [
-    "Programming Language :: Python :: 3",
+    'Programming Language :: Python',
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3.12',
+    'Programming Language :: Python :: 3.13',
+    'Programming Language :: Python :: 3.14',
+    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
     "Intended Audience :: Financial and Insurance Industry",
+    "Topic :: Office/Business :: Financial :: Accounting",
     "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering :: Information Analysis",
     "Typing :: Typed",
 ]
 dependencies = [
+    "edgar-sec>=2.0.1",
+    # 14.0.1 is the first release without CVE-2023-47248 (code execution on reading a crafted Parquet/IPC file).
+    "pyarrow>=14.0.1",
+    "xarray",
     "numpy",
-    "torch",
+    "pandas",
 ]
+
+[project.optional-dependencies]
+polars = ["polars"]
+all = ["polars"]
 
 [project.urls]
-Repository = "https://github.com/edgar-sec-dev-team/toros"
-Documentation = "https://edgar-sec-dev-team.github.io/toros"
+Repository    = "https://github.com/toros-dev/toros"
+Documentation = "https://toros-dev.github.io/toros/"
+Issues        = "https://github.com/toros-dev/toros/issues"
+Changelog     = "https://github.com/toros-dev/toros/blob/main/CHANGELOG.md"
+
+# ── Composable dependency groups ─────────────────────────────────────────────
+# Each group is independently installable; `dev` composes all of them.
+# CI jobs use the minimal group they need (e.g. --group test for test runs).
 
 [dependency-groups]
-dev = [
-    "mypy",
-    "pylint",
-    "bandit",
+extras = [ "polars" ]
+types = [
+    "pandas-stubs",
+]
+test = [
     "pytest",
     "pytest-cov",
+    "pytest-mock",
+    "pytest-socket",
+    "hypothesis",
+    { include-group = "types" },
 ]
+lint = [
+    "ruff",
+    "mypy",
+    "bandit",
+    "pip-audit",
+    "import-linter",
+    { include-group = "types" },
+]
+docs = [
+    "sphinx",
+    "pydata-sphinx-theme",
+    "sphinx-design",
+    "sphinx-autodoc-typehints",
+    "myst-parser",
+    "linkify-it-py",
+    "sphinx-sitemap",
+    "sphinxext-opengraph",
+    "sphinx-codeautolink",
+    "sphinx-copybutton",
+    "sphinx-remove-toctrees",
+    "sphinx-last-updated-by-git",
+]
+notebooks = [
+    "jupyterlab",
+    "ipykernel",
+    "ipympl",
+    "ipywidgets",
+    "jupyterlab-lsp",
+    "nbdime",
+    "notebook",
+    "matplotlib",
+]
+tools = [
+    "pre-commit",
+    "tox",
+    "tox-uv",
+    { include-group = "types" }
+]
+dev = [
+    { include-group = "types" },
+    { include-group = "test" },
+    { include-group = "lint" },
+    { include-group = "docs" },
+    { include-group = "notebooks" },
+    { include-group = "tools" },
+]
+
+# ── uv config ────────────────────────────────────────────────────────────────
+
+[tool.uv]
+managed = true
+
+# ── build ────────────────────────────────────────────────────────────────────
+
+[tool.hatch.version]
+path = "src/toros/__about__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/toros"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/toros", "tests", "README.md", "LICENSE", "pyproject.toml"]
+exclude = [
+    ".docs",
+    ".github",
+    ".vscode",
+    "assets",
+    "benchmarks",
+    "conda-forge",
+    "conda-recipe",
+    "docs",
+    "examples",
+    "node_modules",
+    "paper",
+    "*.md",
+    "!README.md",
+    "!CHANGELOG.md",
+]
+
+# ── tool configs ─────────────────────────────────────────────────────────────
 
 [tool.mypy]
 files = "src/toros"
+strict = true
 ignore_missing_imports = true
 
-[tool.pylint]
-max-line-length = 200
-disable = []
-ignore-patterns = [".*\\.pyi$"]
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# S: flake8-bandit, and S101 keeps `assert` out of library code.
+# DTZ: no naive datetime.now() / date.today(); nothing in toros reads the system clock.
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ANN", "D", "S", "DTZ"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
 
 [tool.bandit]
 exclude_dirs = ["tests", "docs"]
 
 [tool.pytest.ini_options]
-addopts = "--cov=src --cov-report=term-missing --cov-report=html"
+# --disable-socket: any test that opens a network socket fails.
+addopts = "--cov=src --cov-report=term-missing --cov-report=html --disable-socket"
 testpaths = ["tests"]
 pythonpath = "src"
 
 [tool.coverage.run]
 source = ["src"]
+branch = true
+omit = [
+    "tests/*",
+    "*/tests/*",
+    "*_test.py",
+]
+
 
 [tool.coverage.report]
 exclude_lines = [
@@ -79,4 +200,49 @@ exclude_lines = [
     "def __repr__",
     "raise AssertionError",
     "raise NotImplementedError",
+    '@(typing\.)?overload',
 ]
+
+# ── layer contracts (run with `lint-imports`) ────────────────────────────────
+
+[tool.importlinter]
+root_package = "toros"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layers depend only downward"
+type = "layers"
+layers = [
+    "toros.statements",
+    "toros.cube",
+    "toros.facts",
+    "toros.concepts | toros.periods",
+    "toros.exceptions",
+]
+
+[[tool.importlinter.contracts]]
+name = "periods, concepts and exceptions import only the standard library"
+type = "forbidden"
+source_modules = ["toros.periods", "toros.concepts", "toros.exceptions"]
+forbidden_modules = ["edgar_sec", "numpy", "pandas", "polars", "pyarrow", "xarray"]
+
+[[tool.importlinter.contracts]]
+name = "Only toros.facts imports edgar_sec"
+type = "forbidden"
+source_modules = ["toros.periods", "toros.concepts", "toros.cube", "toros.statements", "toros.exceptions"]
+forbidden_modules = ["edgar_sec"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "xarray is imported only in toros.cube"
+type = "forbidden"
+source_modules = ["toros.periods", "toros.concepts", "toros.facts", "toros.statements", "toros.exceptions"]
+forbidden_modules = ["xarray"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "toros imports no HTTP client"
+type = "forbidden"
+source_modules = ["toros"]
+forbidden_modules = ["httpx", "requests", "urllib3", "aiohttp"]
+allow_indirect_imports = true

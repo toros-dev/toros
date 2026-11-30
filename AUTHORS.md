@@ -3,6 +3,9 @@
 This project is maintained by:
 
 - Nikhil Sunder (@nikhilxsunder)
+- John Bernardin (@jbbernardin)
+- Charlie Tucker (@charlie-tucker1)
+- Jake Schultz (@JakeSchultz28)
 
 ## Contributors
 

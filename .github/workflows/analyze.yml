@@ -1,0 +1,47 @@
+name: Analyze
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+
+      # uv installs the `dev` group by default, and `dev` composes every group.
+      # --no-default-groups keeps this job to the lint tools and the project.
+      - name: Install dependencies
+        run: uv sync --no-default-groups --group lint
+
+      - name: Run ruff (Linting)
+        run: uv run ruff check src/toros/ tests/
+
+      - name: Run ruff (Format Check)
+        run: uv run ruff format --check src/toros/ tests/
+
+      - name: Run mypy (Type Checking)
+        run: uv run mypy src/toros/
+
+      - name: Run import-linter (Layer and Import Contracts)
+        run: uv run lint-imports --config pyproject.toml
+
+      - name: Run Bandit (Security Check)
+        run: uv run bandit -r src/toros/
+
+      # Advisory: a new advisory against a dependency should not block an unrelated pull request.
+      - name: Run pip-audit (Dependency Security Check)
+        continue-on-error: true
+        run: uv run pip-audit

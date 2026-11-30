@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: toros Documentation
+    url: https://toros-dev.github.io/toros/
+    about: Check the documentation for answers to common questions
+  - name: GitHub Discussions
+    url: https://github.com/toros-dev/toros/discussions
+    about: Please ask and answer questions here
+  - name: A problem fetching from the SEC
+    url: https://github.com/nikhilxsunder/edgar-sec/issues/new/choose
+    about: Requests, rate limiting, caching and the EDGAR response objects are tracked in edgar-sec
+  - name: Security vulnerabilities
+    url: https://github.com/toros-dev/toros/blob/main/SECURITY.md
+    about: Please report security vulnerabilities as described in our security policy
