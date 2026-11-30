@@ -11,11 +11,14 @@ license = { text = "MIT" }
 authors = [
     { name = "Nikhil Sunder", email = "nsunder724@gmail.com" },
     { name = "John Bernardin", email = "jbbernardin725@gmail.com" },
-    { name = "Charlie Tucker" },
-    { name = "Jake Schultz" },
+    { name = "Charlie Tucker", email = "charlietucker1919@gmail.com" },
+    { name = "Jake Schultz", email = "jakeschultz28@gmail.com" }
 ]
 maintainers = [
     { name = "Nikhil Sunder", email = "nsunder724@gmail.com" },
+    { name = "John Bernardin", email = "jbbernardin725@gmail.com" },
+    { name = "Charlie Tucker", email = "charlietucker1919@gmail.com" },
+    { name = "Jake Schultz", email = "jakeschultz28@gmail.com" }
 ]
 requires-python = ">=3.12,<4.0"
 keywords = [
