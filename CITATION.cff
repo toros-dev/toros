@@ -26,6 +26,8 @@ authors:
     orcid: "https://orcid.org/0009-0003-7328-7460"
   - family-names: Schultz
     given-names: Jake
+    email: jakeschultz28@gmail.com
+    orcid: "https://orcid.org/0009-0005-1778-2496"
 license: MIT
 repository-code: "https://github.com/toros-dev/toros"
 url: "https://toros-dev.github.io/toros/"
